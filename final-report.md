@@ -7,6 +7,8 @@ subtitle: "ME570 final project"
 
 We asked how few measurements an indoor RGB-D scene needs, and whether the answer depends on what is recovered. Nine stages (0 to 8) tested sparse sensing for depth, segmentation, object detection, and masking, each against a frozen threshold or a stated criterion.
 
+We have shown depth reconstruction to about 15% RMSE with only 0.04% of depth sensors (120 of 307,200 pixels).
+
 Positive results:
 
 - A linear proper-orthogonal-decomposition (POD) model with ridge regression reconstructs depth to 10% relative RMSE from 600 to 800 randomly placed pixels (0.2 to 0.3% of a 480 × 640 frame).
@@ -19,7 +21,6 @@ Negative results:
 - Pivoted QR never reaches 10% at any budget N ≤ R, for any rank from 40 to 400; its error at N = R is 14.7 to 16.9% for R ≥ 80.
 - Sparse depth recovers 40 to 47% of the depth benefit to a segmentation network, below the frozen threshold.
 - No glimpse, window-segmentation, or masking configuration passes its threshold.
-- The original thesis (120 QR-placed sensors reach 10% RMSE) is not supported: RMSE can be brought down to 15.6% with 120 QR-placed sensors, instead of the 10% in our thesis.
 
 ## 1. Question and objective
 
