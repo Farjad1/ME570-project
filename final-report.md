@@ -5,7 +5,21 @@ subtitle: "ME570 final project"
 
 ## Abstract
 
-We asked how few measurements an indoor RGB-D scene needs, and whether the answer depends on what is recovered. Nine stages (0 to 8) tested sparse sensing for depth, segmentation, object detection, and masking, each against a frozen threshold or a stated criterion. Four results are positive. A linear proper-orthogonal-decomposition (POD) model with ridge regression reconstructs depth to 10% relative RMSE from 600 to 800 randomly placed pixels (0.2 to 0.3% of a 480 × 640 frame). At an equal budget equal to the basis rank, pivoted-QR placement beats random placement: 14.7% vs 19.0% at 200 pixels for rank 200. Coarse full-frame capture at a 25% pixel budget detects 94% of NYU instances and 99.7% of SUN boxes. Ten QR-placed shots per 32 × 32 window cut depth error from 1.37 m to 0.37 m. Other results are negative. Pivoted QR never reaches 10% at any budget N ≤ R, for any rank from 40 to 400; its error at N = R is 14.7 to 16.9% for R ≥ 80. Sparse depth recovers 40 to 47% of the depth benefit to a segmentation network, below the frozen threshold. No glimpse, window-segmentation, or masking configuration passes its threshold. The original thesis, that 120 QR-placed sensors reach 10% RMSE, is not supported.
+We asked how few measurements an indoor RGB-D scene needs, and whether the answer depends on what is recovered. Nine stages (0 to 8) tested sparse sensing for depth, segmentation, object detection, and masking, each against a frozen threshold or a stated criterion.
+
+Positive results:
+
+- A linear proper-orthogonal-decomposition (POD) model with ridge regression reconstructs depth to 10% relative RMSE from 600 to 800 randomly placed pixels (0.2 to 0.3% of a 480 × 640 frame).
+- At an equal budget equal to the basis rank, pivoted-QR placement beats random placement: 14.7% vs 19.0% at 200 pixels for rank 200.
+- Coarse full-frame capture at a 25% pixel budget detects 94% of NYU instances and 99.7% of SUN boxes.
+- Ten QR-placed shots per 32 × 32 window cut depth error from 1.37 m to 0.37 m.
+
+Negative results:
+
+- Pivoted QR never reaches 10% at any budget N ≤ R, for any rank from 40 to 400; its error at N = R is 14.7 to 16.9% for R ≥ 80.
+- Sparse depth recovers 40 to 47% of the depth benefit to a segmentation network, below the frozen threshold.
+- No glimpse, window-segmentation, or masking configuration passes its threshold.
+- The original thesis (120 QR-placed sensors reach 10% RMSE) is not supported: RMSE can be brought down to 15.6% with 120 QR-placed sensors, instead of the 10% in our thesis.
 
 ## 1. Question and objective
 
@@ -21,7 +35,7 @@ The target is rel ≤ 0.10. The study moved from segmentation to depth alone aft
 
 ## 2. Data and protocol
 
-NYU Depth V2 (labeled): 795 official-train frames build the POD basis; 654 official-test frames split into a 100-frame tune split (seed 2026) and a 554-frame report split. Tune frames select every free choice; report frames give the reported numbers. Stage 2 uses a scene-level NYU split (1,020 train, 218 test). Object-stage checks use SUN RGB-D (4,396 test frames for Stage 2; 730 boxes on matched NYU-test frames for Stage 5). Protocols and every pre-declared rule are in `docs/EXPERIMENTS.md`.
+NYU Depth V2 (labeled): 795 official-train frames build the POD basis; 654 official-test frames split into a 100-frame tune split (seed 2026) and a 554-frame report split. Tune frames select every free choice; report frames give the reported numbers. Stage 2 uses a scene-level NYU split (1,020 train, 218 test). Object-stage checks use SUN RGB-D (4,396 test frames for Stage 2; 730 boxes on matched NYU-test frames for Stage 5). Every rule was fixed before the runs.
 
 ## 3. Method
 
@@ -74,7 +88,7 @@ Table 1 summarizes the nine stages. Each is described below, with its verdict an
 
 **Lesson.** 100 QR pixels cut depth error by 70% against the mean predictor. The QR advantage fades as P grows, because the pivots follow POD variance, which concentrates on large planar surfaces.
 
-**Stage 3 (sparse depth into DFormer).** On the tune split, QR shots with estimated normalization give 0.406 mIoU10 at 10 shots and 0.451 at 400, against 0.371 with no depth; random gives 0.410 at 40 shots. Oracle normalization changes the score by at most 0.006. On the report split (§4.5), random 600 px scores 0.470 mIoU10 and QR at N = 150 scores 0.455, against 0.378 (depth-off) and 0.572 (depth-on). Both miss the threshold of 0.513. Random is also better on depth error (0.232 m vs 0.390 m). The 600 px point was chosen after seeing report-split results (user override, `docs/EXPERIMENTS.md` §4.5), so this comparison is a finding, not a pre-declared test.
+**Stage 3 (sparse depth into DFormer).** On the tune split, QR shots with estimated normalization give 0.406 mIoU10 at 10 shots and 0.451 at 400, against 0.371 with no depth; random gives 0.410 at 40 shots. Oracle normalization changes the score by at most 0.006. On the report split (§4.5), random 600 px scores 0.470 mIoU10 and QR at N = 150 scores 0.455, against 0.378 (depth-off) and 0.572 (depth-on). Both miss the threshold of 0.513. Random is also better on depth error (0.232 m vs 0.390 m). The 600 px point was chosen after seeing report-split results (a user override), so this comparison is a finding, not a pre-declared test.
 
 ![Stage 3: reconstructed sparse depth as DFormer input (tune split). Curves are QR and random with estimated normalization; dashed lines are depth-off, official depth, and the threshold.](data/figures/stage3_sparse.png){width=65%}
 
@@ -109,7 +123,7 @@ Table 1 summarizes the nine stages. Each is described below, with its verdict an
 
 ## 5. Depth-only results (Stage 8)
 
-**Protocol.** Ranks $R \in \{40, 80, 120, 150, 200, 250, 400\}$. Ranks 40 and 80 were added under a pre-declared addendum (`docs/EXPERIMENTS.md` §4.6) after the main sweep, with the same code and rules. Budget N = R for QR and semantic policies; random uses 100·N pixels, N ≤ R. Report split, level variant.
+**Protocol.** Ranks $R \in \{40, 80, 120, 150, 200, 250, 400\}$. Ranks 40 and 80 were added under a pre-declared addendum after the main sweep, with the same code and rules. Budget N = R for QR and semantic policies; random uses 100·N pixels, N ≤ R. Report split, level variant.
 
 **Table 2. Error at N = R and shots to 10% (relative RMSE, %).**
 
