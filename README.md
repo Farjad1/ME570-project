@@ -5,7 +5,7 @@ Depth is reconstructed with a linear POD basis and ridge regression, with pivote
 pixel placement, on NYU Depth V2 (official test split, 554-frame report split). Segmentation,
 object-stage, and masking experiments test whether sparse sensing helps downstream tasks.
 
-Final report: `final-report.pdf` (and `final-report.docx`). Full run reference: `docs/REFERENCE.md`.
+Final report: `final-report.pdf` (and `final-report.docx`); rebuild both with `scripts/build_report.sh`. Full run reference: `docs/REFERENCE.md`.
 Pre-declared experiment protocol and results: `docs/EXPERIMENTS.md`.
 
 ## Layout

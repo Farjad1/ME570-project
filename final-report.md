@@ -60,31 +60,52 @@ Table 1 summarizes the nine stages. Each is described below, with its verdict an
 | 7. Masking | Does depth help masks? | 1 to 4 glimpses × 1 to 10 shots | found-and-identified 0.064 to 0.073; AP50 0.022 | none | Fail |
 | 8. Depth-only pivot | Smallest budget for 10% | pixels, N = R | random 600–800 px; QR never ≤ 10% | 10% | Random yes; QR no |
 
-**Stage 0.** DFormer-Base reproduces at 0.554 mIoU40 on the 654 official test frames (single scale; published 0.556). On the tune split, official 8-bit depth gives 0.565 mIoU10, full-density depth 0.567, and constant depth 0.371, so depth is worth 0.19 mIoU10 to this model.
+**Stage 0.** DFormer-Base reproduces at 0.554 mIoU40 on the 654 official test frames (single scale; published 0.556). On the tune split, official 8-bit depth gives 0.565 mIoU10, full-density depth 0.567, and constant depth 0.371.
+
+![Stage 0: depth controls on the tune split (100 frames). The dashed line is the 0.508 tune threshold.](data/figures/stage0_controls.png){width=45%}
+
+**Lesson.** Depth is worth 0.19 mIoU10 to this model, so any sparse method has to recover a meaningful share of that gain to help downstream.
 
 **Stage 1 (superseded).** Our PyTorch SegFormer-B0 reproduces 37.40 mIoU on ADE20K (published 37.4). Zero-shot transfer to NYU gives 0.060 mIoU10 and an object score of 0.001, too low for a threshold to mean anything. The study switched to DFormer, which was trained on NYU.
 
-**Stage 2 (SSPOR geometry).** On the NYU scene split (218 test frames), QR and random placement give 0.336 m vs 0.549 m at P = 100, and 0.732 m vs 0.811 m at P = 50. At P = 200 random placement is slightly better (0.283 m vs 0.305 m). Compressed sensing is worse than both. SUN RGB-D (4,396 frames) shows the same pattern. Lesson: 100 QR pixels cut depth error by 70% against the mean predictor, but the QR advantage fades as P grows, because the pivots follow POD variance, which concentrates on large planar surfaces.
+**Stage 2 (SSPOR geometry).** On the NYU scene split (218 test frames), QR and random placement give 0.336 m vs 0.549 m at P = 100, and 0.732 m vs 0.811 m at P = 50. At P = 200 random placement is slightly better (0.283 m vs 0.305 m). Compressed sensing is worse than both. SUN RGB-D (4,396 frames) shows the same pattern.
 
-**Stage 3 (sparse depth into DFormer).** On the tune split, QR shots with estimated normalization give 0.406 mIoU10 at 10 shots and 0.451 at 400, against 0.371 with no depth; random gives 0.410 at 40 shots. Oracle normalization changes the score by at most 0.006, so reconstruction error is the bottleneck. On the report split (§4.5), random 600 px scores 0.470 mIoU10 and QR at N = 150 scores 0.455, against 0.378 (depth-off) and 0.572 (depth-on). Both miss the threshold. Random is also better on depth error (0.232 m vs 0.390 m). The 600 px point was chosen after seeing report-split results (user override, `docs/EXPERIMENTS.md` §4.5), so this comparison is a finding, not a pre-declared test.
+![Stage 2: SSPOR depth RMSE on the NYU scene split (218 frames) for QR, random (mean ± sd, 20 seeds), and compressed sensing. The dotted line is the rank-80 projection bound (0.191 m).](data/figures/stage2_sspor.png){width=55%}
 
-![Stage 3: reconstructed sparse depth as DFormer input (tune split). Curves are QR and random with estimated normalization; dashed lines are depth-off, official depth, and the threshold.](data/figures/stage3_sparse.png){width=80%}
+**Lesson.** 100 QR pixels cut depth error by 70% against the mean predictor. The QR advantage fades as P grows, because the pivots follow POD variance, which concentrates on large planar surfaces.
 
-**Stage 4 (glimpses).** A glimpse is a window rendered at density p with QR shots inside it. At p = 1/10 with ten glimpses, mIoU10 saturates near 0.39 whatever the shot count, but depth RMSE falls from 0.54 m to 0.41 m (24%) (Figure 2). At p = 1/100 the first scan is only 48 × 64 pixels and DFormer collapses to about 0.05 mIoU. Lesson: progressive sensing improves depth while segmentation stays flat.
+**Stage 3 (sparse depth into DFormer).** On the tune split, QR shots with estimated normalization give 0.406 mIoU10 at 10 shots and 0.451 at 400, against 0.371 with no depth; random gives 0.410 at 40 shots. Oracle normalization changes the score by at most 0.006. On the report split (§4.5), random 600 px scores 0.470 mIoU10 and QR at N = 150 scores 0.455, against 0.378 (depth-off) and 0.572 (depth-on). Both miss the threshold of 0.513. Random is also better on depth error (0.232 m vs 0.390 m). The 600 px point was chosen after seeing report-split results (user override, `docs/EXPERIMENTS.md` §4.5), so this comparison is a finding, not a pre-declared test.
 
-![Figure 2. Glimpses. Left, segmentation saturates; right, depth error keeps falling (tune split).](data/figures/stage4_glimpse.png){width=95%}
+![Stage 3: reconstructed sparse depth as DFormer input (tune split). Curves are QR and random with estimated normalization; dashed lines are depth-off, official depth, and the threshold.](data/figures/stage3_sparse.png){width=65%}
 
-**Stage 5 (object stage).** Three arms share one budget: full frame, random windows, and saliency windows. A 25% full-frame budget detects 94% of NYU instances and 99.7% of SUN boxes. Window arms at side 0.5 with four windows detect 13 to 49%. Most objects do not fit in a window: at side 0.35 of the frame width, 42% of NYU instances fit, against 78% of SUN boxes (Figure 3). Localization and sizing fail: at most 22% of NYU instances are placed within 0.5 m and 25% extent error (uncalibrated). A +0.36 m depth offset learned on SUN lowers this to 7% and does not transfer. Lesson: detection is cheap with coarse full-frame capture; the bottleneck is localization, which needs depth at the object.
+**Lesson.** Reconstruction error, not normalization, bounds the recovered gain: sparse depth recovers 40 to 47% of it, and random placement at 600 px does better than QR at 150 shots on both segmentation and depth error.
 
-![Figure 3. Object stage. Left, detection by arm (NYU instances and SUN boxes); right, fraction of objects that fit inside a window of a given side.](data/figures/stage5_objects.png){width=95%}
+**Stage 4 (glimpses).** A glimpse is a window rendered at density p with QR shots inside it. At p = 1/10 with ten glimpses, mIoU10 saturates near 0.39 whatever the shot count, but depth RMSE falls from 0.54 m to 0.41 m (24%) (Figure 4). At p = 1/100 the first scan is only 48 × 64 pixels and DFormer collapses to about 0.05 mIoU.
 
-**Stage 6 (window depth gate).** Ten shots per 32 × 32 window give 0.373 m, 0.460 m, and 0.555 m RMSE at window sides 0.20, 0.35, and 0.50 (NYU validation), against 0.716, 0.900, and 1.078 m for random placement, about twice as large at every size (Figure 4). The mean image gives 1.37 m. The window basis rank is not recorded, so these values are not placed on the Section 5 rank axis. Lesson: QR-placed shots are a strong, cheap depth prior inside a region known to contain the scene, but they do not find objects, which are larger than windows.
+![Glimpses (tune split). Left, segmentation saturates; right, depth error keeps falling.](data/figures/stage4_glimpse.png){width=80%}
 
-![Figure 4. Depth inside windows at 10 shots per window (validation split).](data/figures/stage6_window.png){width=70%}
+**Lesson.** Progressive sensing improves depth while segmentation stays flat, so the depth channel gains from more sensing where the segmenter cannot use it.
 
-**Stage 7 (masking).** A Mask R-CNN with an ImageNet ResNet-18 FPN backbone, trained for six epochs with SGD (momentum 0.9, weight decay 10$^{-4}$, learning rate 0.01 with warmup and cosine decay, batch 4, seed 0), reaches validation AP50 of 0.022 with or without depth. On the NYU test split (343 objects), found-and-identified rises from 0.064 (RGB only) to 0.073 (four glimpses, ten shots each, random). Depth adds little when the mask model is weak.
+**Stage 5 (object stage).** Three arms share one budget: full frame, random windows, and saliency windows. A 25% full-frame budget detects 94% of NYU instances and 99.7% of SUN boxes. Window arms at side 0.5 with four windows detect 13 to 49%. Most objects do not fit in a window: at side 0.35 of the frame width, 42% of NYU instances fit, against 78% of SUN boxes (Figure 5). Localization and sizing fail: at most 22% of NYU instances are placed within 0.5 m and 25% extent error (uncalibrated). A +0.36 m depth offset learned on SUN lowers this to 7% and does not transfer.
 
-**Stage 8 (depth-only pivot).** Section 5 gives the results.
+![Object stage. Left, detection by arm (NYU instances and SUN boxes); right, fraction of objects that fit inside a window of a given side.](data/figures/stage5_objects.png){width=80%}
+
+**Lesson.** Detection is cheap with coarse full-frame capture. The bottleneck is localization, which needs depth at the object, not more coverage.
+
+**Stage 6 (window depth gate).** Ten shots per 32 × 32 window give 0.373 m, 0.460 m, and 0.555 m RMSE at window sides 0.20, 0.35, and 0.50 (NYU validation), against 0.716, 0.900, and 1.078 m for random placement, about twice as large at every size (Figure 6). The mean image gives 1.37 m. The window basis rank is not recorded, so these values are not placed on the Section 5 rank axis.
+
+![Depth inside windows at 10 shots per window (validation split).](data/figures/stage6_window.png){width=55%}
+
+**Lesson.** QR-placed shots are a strong, cheap depth prior inside a region known to contain the scene. They do not find objects, which are larger than windows.
+
+**Stage 7 (masking).** A Mask R-CNN with an ImageNet ResNet-18 FPN backbone, trained for six epochs with SGD (momentum 0.9, weight decay 10$^{-4}$, learning rate 0.01 with warmup and cosine decay, batch 4, seed 0), reaches validation AP50 of 0.022 with or without depth. On the NYU test split (343 objects), found-and-identified rises from 0.064 (RGB only) to 0.073 (four glimpses, ten shots each, random).
+
+![Masking: found-and-identified rate by configuration, NYU test split (343 objects).](data/figures/stage7_masking.png){width=50%}
+
+**Lesson.** Depth adds little to masking when the mask model is weak. The detector is the bottleneck, not the depth channel.
+
+**Stage 8 (depth-only pivot).** Section 5 gives the results (Figures 8 and 9).
+
 
 ## 5. Depth-only results (Stage 8)
 
@@ -106,9 +127,13 @@ No QR or semantic policy reaches 10% at any rank. The pre-declared headline rule
 
 **Equal pixel counts (post hoc).** At 200 pixels, QR at rank 200 gives 14.7% and random 19.0%; at rank 250 QR gives 23.7% and random 21.0%. QR wins at equal pixels only when shots equal the rank. Below the rank, random is better.
 
-![Figure 5. Error versus sensed pixels. QR (solid) against shots; random (dashed) against 100·N pixels; log axis. R = 40 random never crosses 10%, because its floor is above the target.](data/figures/final_pixel_axis.png){width=95%}
+![Error versus sensed pixels. QR (solid) against shots; random (dashed) against 100·N pixels; log axis. The R = 40 random curve never crosses 10%, because its floor is above the target.](data/figures/final_pixel_axis.png){width=80%}
 
-![Figure 6. Rank sweep at N = R. QR is flat near 15%; random at 100R tracks the floor, which crosses 10% between R = 40 and 80.](data/figures/final_rank_sweep.png){width=70%}
+**Lesson.** QR wins at equal pixels only when its shots equal the rank. Below the rank, random placement gives lower error, so a small budget is better spent on random pixels unless it is matched to the basis rank.
+
+![Rank sweep at N = R. QR is flat near 15%; random at 100R tracks the floor, which crosses 10% between R = 40 and 80.](data/figures/final_rank_sweep.png){width=55%}
+
+**Lesson.** A larger rank lowers the floor but not QR's error at N = R, so only random placement reaches 10%. The rank-40 floor (10.75%) sits above the target, so no linear reconstruction at that rank can reach it.
 
 **Ridge strength (§4.4).** A γ sweep from 10$^{-7}$ to 10$^{-2}$ at N = R gives a best QR value of 15.2% at γ = 10$^{-5}$ (rank 120) and 14.7% at γ = 10$^{-4}$ (rank 200). The tune-selected γ is 10$^{-4}$. No γ brings QR below 14.7%, so the plateau is a property of placement at N = R, not of ridge strength. The shrinkage hypothesis is rejected.
 
