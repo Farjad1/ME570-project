@@ -1,0 +1,37 @@
+R=120 report at N=R (%) by gamma:
+   gamma 1e-07: qr 17.34  sem_layout 46.92  sem_object 35.58  sem_mix 21.48
+   gamma 1e-06: qr 17.01  sem_layout 32.69  sem_object 26.79  sem_mix 19.75
+   gamma 1e-05: qr 15.19  sem_layout 26.75  sem_object 19.75  sem_mix 16.16
+   gamma 0.0001: qr 15.60  sem_layout 27.46  sem_object 19.47  sem_mix 16.97
+   gamma 0.001: qr 26.09  sem_layout 31.99  sem_object 27.32  sem_mix 26.69
+   gamma 0.01: qr 32.33  sem_layout 35.44  sem_object 32.82  sem_mix 32.56
+selection at rank 150 N 150 tune mean: {'1e-07': 34.42, '1e-06': 27.17, '1e-05': 21.47, '0.0001': 21.39, '0.001': 29.64, '0.01': 35.83} -> gamma 0.0001
+R=150 report at N=R (%) by gamma:
+   gamma 1e-07: qr 18.49  sem_layout 49.03  sem_object 37.88  sem_mix 22.27
+   gamma 1e-06: qr 17.96  sem_layout 33.39  sem_object 27.37  sem_mix 20.33
+   gamma 1e-05: qr 15.56  sem_layout 27.24  sem_object 20.12  sem_mix 16.32
+   gamma 0.0001: qr 15.75  sem_layout 27.72  sem_object 19.44  sem_mix 16.51
+   gamma 0.001: qr 25.50  sem_layout 31.76  sem_object 26.66  sem_mix 25.85
+   gamma 0.01: qr 32.13  sem_layout 35.37  sem_object 32.59  sem_mix 32.32
+R=200 report at N=R (%) by gamma:
+   gamma 1e-07: qr 20.34  sem_layout 48.87  sem_object 42.22  sem_mix 23.07
+   gamma 1e-06: qr 19.38  sem_layout 34.08  sem_object 29.50  sem_mix 20.91
+   gamma 1e-05: qr 15.71  sem_layout 27.80  sem_object 20.99  sem_mix 16.54
+   gamma 0.0001: qr 14.73  sem_layout 27.96  sem_object 19.45  sem_mix 16.15
+   gamma 0.001: qr 24.04  sem_layout 31.45  sem_object 25.80  sem_mix 24.79
+   gamma 0.01: qr 31.65  sem_layout 35.18  sem_object 32.26  sem_mix 31.97
+R=250 report at N=R (%) by gamma:
+   gamma 1e-07: qr 20.95  sem_layout 50.16  sem_object 42.56  sem_mix 23.48
+   gamma 1e-06: qr 19.91  sem_layout 34.06  sem_object 30.19  sem_mix 21.46
+   gamma 1e-05: qr 16.04  sem_layout 28.00  sem_object 21.30  sem_mix 16.71
+   gamma 0.0001: qr 14.70  sem_layout 28.13  sem_object 19.54  sem_mix 15.94
+   gamma 0.001: qr 23.34  sem_layout 31.22  sem_object 25.24  sem_mix 24.00
+   gamma 0.01: qr 31.41  sem_layout 34.99  sem_object 31.95  sem_mix 31.66
+R=400 report at N=R (%) by gamma:
+   gamma 1e-07: qr 24.38  sem_layout 50.54  sem_object 45.96  sem_mix 26.09
+   gamma 1e-06: qr 22.66  sem_layout 34.59  sem_object 32.29  sem_mix 23.20
+   gamma 1e-05: qr 17.17  sem_layout 28.62  sem_object 22.37  sem_mix 17.24
+   gamma 0.0001: qr 14.97  sem_layout 28.45  sem_object 19.85  sem_mix 15.62
+   gamma 0.001: qr 21.81  sem_layout 30.81  sem_object 24.28  sem_mix 22.45
+   gamma 0.01: qr 30.50  sem_layout 34.48  sem_object 31.22  sem_mix 30.76
+written /Users/baigm2/Documents/uw/ME570/project/data/results/sensing_curves/ridge_gamma_sweep.json

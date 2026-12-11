@@ -1,0 +1,19 @@
+{
+  "status": "FROZEN",
+  "reference": "DFormer-Base (NYUv2, official repo, official NYUv2 test split, 654 frames), single-scale no-flip",
+  "reproduction": {
+    "miou_40_ours": 0.5544439602488547,
+    "miou_40_published": 0.556,
+    "published_setting": "multi-scale + flip (paper Table 10)"
+  },
+  "baseline": {
+    "miou_10": 0.5697364299451558,
+    "object_found_labeled": 0.14405986903648269,
+    "n_objects": 1069
+  },
+  "thresholds": {
+    "miou_10": 0.5127627869506403,
+    "object_found_labeled": 0.1296538821328344
+  },
+  "rule": "90% of baseline on both scores; sensing run must reach both"
+}

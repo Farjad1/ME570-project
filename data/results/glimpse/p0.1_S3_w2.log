@@ -1,0 +1,36 @@
+/opt/anaconda3/lib/python3.12/site-packages/mmcv/cnn/bricks/transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv`` rather than ``mmcv-lite`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+0.1
+2026-12-10 14:34:22,643 - builder.py[line:151] - INFO: Using Ham Decoder
+40
+spatial True
+S 1
+D 512
+R 64
+train_steps 6
+eval_steps 7
+inv_t 100
+eta 0.9
+rand_init True
+p=0.1 cap=10 S=3 wscale=2.0 o=175 first scan 152x202
+  10/100 frames 216s
+  20/100 frames 424s
+  30/100 frames 636s
+  40/100 frames 846s
+  50/100 frames 1053s
+  60/100 frames 1263s
+  70/100 frames 1476s
+  80/100 frames 1688s
+  90/100 frames 1897s
+  100/100 frames 2108s
+written data/results/glimpse/p0.1_S3_w2.csv (2108s)
+  g=1   mIoU=0.2558 obj=0.060810810810810814 shots=3 rmse=1.019
+  g=2   mIoU=0.2978 obj=0.06756756756756757 shots=6 rmse=0.953
+  g=3   mIoU=0.3073 obj=0.06756756756756757 shots=9 rmse=0.963
+  g=4   mIoU=0.3105 obj=nan shots=12 rmse=0.936
+  g=5   mIoU=0.3185 obj=0.07432432432432433 shots=15 rmse=0.891
+  g=6   mIoU=0.3270 obj=nan shots=18 rmse=0.868
+  g=7   mIoU=0.3337 obj=nan shots=21 rmse=0.828
+  g=8   mIoU=0.3375 obj=nan shots=24 rmse=0.805
+  g=9   mIoU=0.3417 obj=nan shots=27 rmse=0.785
+  g=10  mIoU=0.3465 obj=0.06756756756756757 shots=30 rmse=0.772

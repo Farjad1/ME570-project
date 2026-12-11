@@ -1,0 +1,6 @@
+depth_on    mIoU10 0.5721  object 0.1444 (n=921)  rmse None  pass mIoU10=True object=True
+random600   mIoU10 0.4697  object 0.1075 (n=921)  rmse 0.232  pass mIoU10=False object=False
+qr150       mIoU10 0.4549  object 0.1053 (n=921)  rmse 0.39  pass mIoU10=False object=False
+sem_mix150  mIoU10 0.4566  object 0.0977 (n=921)  rmse 0.408  pass mIoU10=False object=False
+depth_off   mIoU10 0.3778  object 0.0825 (n=921)  rmse None  pass mIoU10=False object=False
+written /Users/baigm2/Documents/uw/ME570/project/data/results/seg_sparse/summary_report554.json

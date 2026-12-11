@@ -1,0 +1,5 @@
+random R200 variant level: shots to 10% report=600 tune=800 all=800
+    1200 px: rel 8.41% (sd 0.02)
+    4000 px: rel 7.71% (sd 0.00)
+   12000 px: rel 7.55% (sd 0.00)
+   20000 px: rel 7.52% (sd 0.00)

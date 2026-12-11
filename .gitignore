@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS and editor files
+.DS_Store
+~$*
+.architecture/
+
+# Raw data and large derived artifacts (regenerate with the scripts; see README)
+nyu_depth_v2_labeled.mat
+data/raw/
+data/unpacked/
+data/external/
+data/fields/
+data/fields_official/
+data/cache/
+data/models/
+
+# Large array and checkpoint files anywhere in the tree
+*.mat
+*.npz
+*.npy
+*.pt
+*.pth
+*.onnx

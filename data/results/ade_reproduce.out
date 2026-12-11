@@ -1,0 +1,13 @@
+/Users/baigm2/Documents/uw/ME570/project/scripts/segformer.py:172: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:212.)
+  x = torch.from_numpy(rgb_uint8).permute(0, 3, 1, 2).float()
+200/2000 39s
+400/2000 74s
+600/2000 111s
+800/2000 145s
+1000/2000 180s
+1200/2000 217s
+1400/2000 250s
+1600/2000 285s
+1800/2000 319s
+2000/2000 354s
+SegFormer-B0 ADE20K val (2000 images): mIoU 37.40 (published 37.4), pixel acc 77.68, classes 150

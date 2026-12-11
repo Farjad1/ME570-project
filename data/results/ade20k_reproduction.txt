@@ -1,0 +1,1 @@
+SegFormer-B0 ADE20K val (2000 images): mIoU 37.40 (published 37.4), pixel acc 77.68, classes 150

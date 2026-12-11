@@ -1,0 +1,9 @@
+{
+  "note": "SUPERSEDED by thresholds_dformer.json (zero-shot SegFormer baseline, not usable). Baseline is ~0 (object found+labeled 0.00 on val), so 90% of it is a meaningless threshold. Needs a stronger reference before any sensing run.",
+  "pixel_miou_threshold": 0.05217482471182917,
+  "object_found_labeled_threshold": 0.0,
+  "baseline_val": {
+    "pixel_miou": 0.05797202745758796,
+    "object_found_labeled": 0.0
+  }
+}

@@ -1,0 +1,7 @@
+random R400 variant level: shots to 10% report=1000 tune=1000 all=1000
+    1200 px: rel 8.44% (sd 0.02)
+    4000 px: rel 6.89% (sd 0.00)
+   12000 px: rel 6.59% (sd 0.00)
+   20000 px: rel 6.53% (sd 0.00)
+   25000 px: rel 6.52% (sd 0.00)
+   40000 px: rel 6.49% (sd 0.00)

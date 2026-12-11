@@ -1,0 +1,32 @@
+[
+  {
+    "method": "qr",
+    "N_shots": 100,
+    "norm": "est",
+    "miou_10": 0.4440505144566397,
+    "pixel_acc_10": 0.6362065349062617,
+    "object_found_labeled": 0.12162162162162163,
+    "n_objects": 148,
+    "depth_rmse_m": 0.40986624122858445
+  },
+  {
+    "method": "qr",
+    "N_shots": 200,
+    "norm": "est",
+    "miou_10": 0.44902225291499426,
+    "pixel_acc_10": 0.6427298192977587,
+    "object_found_labeled": 0.12162162162162163,
+    "n_objects": 148,
+    "depth_rmse_m": 0.33688124017657395
+  },
+  {
+    "method": "qr",
+    "N_shots": 400,
+    "norm": "est",
+    "miou_10": 0.4505411917058321,
+    "pixel_acc_10": 0.6434905930390604,
+    "object_found_labeled": 0.11486486486486487,
+    "n_objects": 148,
+    "depth_rmse_m": 0.2858181019342744
+  }
+]

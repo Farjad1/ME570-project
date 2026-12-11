@@ -1,0 +1,47 @@
+{
+  "model": "DFormer-Base (NYUv2 checkpoint, official repo)",
+  "split": "official NYUv2 test, 654 frames",
+  "protocol": "single-scale, no flip, full 480x640 input",
+  "miou_40": 0.5544439602488547,
+  "pixel_acc_40": 0.7906852413521214,
+  "miou_10": 0.5697364299451558,
+  "pixel_acc_10": 0.7597138038744208,
+  "per_class_iou_10": {
+    "bed": 0.7299947609532629,
+    "chair": 0.6859066786426237,
+    "table": 0.5373385793450084,
+    "sofa": 0.6748750321908157,
+    "desk": 0.255554600948039,
+    "cabinet": 0.6514969549872178,
+    "door": 0.43606755107129097,
+    "window": 0.5309489557191476,
+    "pillow": 0.5075861870820534,
+    "tv": 0.6875949985120984
+  },
+  "object_found_labeled": 0.14405986903648269,
+  "n_objects": 1069,
+  "per_class_objects": {
+    "bed": 58,
+    "chair": 322,
+    "table": 44,
+    "sofa": 73,
+    "desk": 52,
+    "cabinet": 298,
+    "door": 45,
+    "window": 42,
+    "pillow": 135,
+    "tv": 0
+  },
+  "per_class_found": {
+    "bed": 8,
+    "chair": 39,
+    "table": 1,
+    "sofa": 12,
+    "desk": 2,
+    "cabinet": 74,
+    "door": 1,
+    "window": 7,
+    "pillow": 10,
+    "tv": 0
+  }
+}

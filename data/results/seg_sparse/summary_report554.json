@@ -1,0 +1,52 @@
+{
+  "depth_on": {
+    "miou10": 0.5720558136608588,
+    "object_found_labeled": 0.1444082519001086,
+    "n_objects": 921,
+    "depth_rmse_m_mean": null,
+    "n_frames": 554,
+    "pass_miou10": true,
+    "pass_object": true
+  },
+  "random600": {
+    "miou10": 0.46972804690407666,
+    "object_found_labeled": 0.10749185667752444,
+    "n_objects": 921,
+    "depth_rmse_m_mean": 0.23201982848571162,
+    "n_frames": 554,
+    "pass_miou10": false,
+    "pass_object": false
+  },
+  "qr150": {
+    "miou10": 0.45491490929261397,
+    "object_found_labeled": 0.10532030401737243,
+    "n_objects": 921,
+    "depth_rmse_m_mean": 0.3896815679548756,
+    "n_frames": 554,
+    "pass_miou10": false,
+    "pass_object": false
+  },
+  "sem_mix150": {
+    "miou10": 0.4566026737750623,
+    "object_found_labeled": 0.09771986970684039,
+    "n_objects": 921,
+    "depth_rmse_m_mean": 0.4078053803320333,
+    "n_frames": 554,
+    "pass_miou10": false,
+    "pass_object": false
+  },
+  "depth_off": {
+    "miou10": 0.37777985213868726,
+    "object_found_labeled": 0.08251900108577633,
+    "n_objects": 921,
+    "depth_rmse_m_mean": null,
+    "n_frames": 554,
+    "pass_miou10": false,
+    "pass_object": false
+  },
+  "thresholds_frozen": {
+    "miou_10": 0.5127627869506403,
+    "object_found_labeled": 0.1296538821328344
+  },
+  "depth_on_90pct_report": 0.5148502322947729
+}

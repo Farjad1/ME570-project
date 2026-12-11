@@ -1,0 +1,119 @@
+/opt/anaconda3/lib/python3.12/site-packages/mmcv/cnn/bricks/transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv`` rather than ``mmcv-lite`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+0.1
+2026-12-10 16:51:09,567 - builder.py[line:151] - INFO: Using Ham Decoder
+40
+spatial True
+S 1
+D 512
+R 64
+train_steps 6
+eval_steps 7
+inv_t 100
+eta 0.9
+rand_init True
+p=0.01 cap=100 S=40 wscale=1.0 o=55 first scan 48x64
+  10/30 frames 556s
+  20/30 frames 1057s
+  30/30 frames 1576s
+written /Users/baigm2/Documents/uw/ME570/project/data/results/glimpse/p0.01_S40_w1_30f.csv (1576s)
+  g=1   mIoU=0.0490 obj=0.02127659574468085 shots=40 rmse=0.595
+  g=2   mIoU=0.0486 obj=0.02127659574468085 shots=80 rmse=0.575
+  g=3   mIoU=0.0487 obj=0.02127659574468085 shots=120 rmse=0.579
+  g=4   mIoU=0.0493 obj=nan shots=160 rmse=0.585
+  g=5   mIoU=0.0499 obj=0.02127659574468085 shots=200 rmse=0.595
+  g=6   mIoU=0.0497 obj=nan shots=240 rmse=0.604
+  g=7   mIoU=0.0498 obj=nan shots=280 rmse=0.608
+  g=8   mIoU=0.0503 obj=nan shots=320 rmse=0.612
+  g=9   mIoU=0.0506 obj=nan shots=360 rmse=0.619
+  g=10  mIoU=0.0505 obj=0.02127659574468085 shots=400 rmse=0.616
+  g=11  mIoU=0.0507 obj=nan shots=440 rmse=0.613
+  g=12  mIoU=0.0510 obj=nan shots=480 rmse=0.611
+  g=13  mIoU=0.0507 obj=nan shots=520 rmse=0.615
+  g=14  mIoU=0.0510 obj=nan shots=560 rmse=0.617
+  g=15  mIoU=0.0511 obj=0.02127659574468085 shots=600 rmse=0.616
+  g=16  mIoU=0.0510 obj=nan shots=640 rmse=0.614
+  g=17  mIoU=0.0520 obj=nan shots=680 rmse=0.615
+  g=18  mIoU=0.0520 obj=nan shots=720 rmse=0.612
+  g=19  mIoU=0.0520 obj=nan shots=760 rmse=0.611
+  g=20  mIoU=0.0520 obj=0.02127659574468085 shots=800 rmse=0.611
+  g=21  mIoU=0.0520 obj=nan shots=840 rmse=0.611
+  g=22  mIoU=0.0520 obj=nan shots=880 rmse=0.610
+  g=23  mIoU=0.0520 obj=nan shots=920 rmse=0.610
+  g=24  mIoU=0.0521 obj=nan shots=960 rmse=0.610
+  g=25  mIoU=0.0521 obj=nan shots=1000 rmse=0.609
+  g=26  mIoU=0.0521 obj=nan shots=1040 rmse=0.609
+  g=27  mIoU=0.0521 obj=nan shots=1080 rmse=0.608
+  g=28  mIoU=0.0521 obj=nan shots=1120 rmse=0.608
+  g=29  mIoU=0.0522 obj=nan shots=1160 rmse=0.608
+  g=30  mIoU=0.0524 obj=0.02127659574468085 shots=1200 rmse=0.608
+  g=31  mIoU=0.0523 obj=nan shots=1240 rmse=0.608
+  g=32  mIoU=0.0523 obj=nan shots=1280 rmse=0.608
+  g=33  mIoU=0.0523 obj=nan shots=1320 rmse=0.608
+  g=34  mIoU=0.0523 obj=nan shots=1360 rmse=0.607
+  g=35  mIoU=0.0520 obj=nan shots=1400 rmse=0.607
+  g=36  mIoU=0.0534 obj=nan shots=1440 rmse=0.607
+  g=37  mIoU=0.0535 obj=nan shots=1480 rmse=0.607
+  g=38  mIoU=0.0536 obj=nan shots=1520 rmse=0.607
+  g=39  mIoU=0.0536 obj=nan shots=1560 rmse=0.607
+  g=40  mIoU=0.0535 obj=0.02127659574468085 shots=1600 rmse=0.607
+  g=41  mIoU=0.0535 obj=nan shots=1640 rmse=0.607
+  g=42  mIoU=0.0536 obj=nan shots=1680 rmse=0.607
+  g=43  mIoU=0.0537 obj=nan shots=1720 rmse=0.607
+  g=44  mIoU=0.0538 obj=nan shots=1760 rmse=0.607
+  g=45  mIoU=0.0538 obj=nan shots=1800 rmse=0.607
+  g=46  mIoU=0.0539 obj=nan shots=1840 rmse=0.608
+  g=47  mIoU=0.0539 obj=nan shots=1880 rmse=0.608
+  g=48  mIoU=0.0539 obj=nan shots=1920 rmse=0.608
+  g=49  mIoU=0.0540 obj=nan shots=1960 rmse=0.608
+  g=50  mIoU=0.0540 obj=0.02127659574468085 shots=2000 rmse=0.609
+  g=51  mIoU=0.0540 obj=nan shots=2040 rmse=0.609
+  g=52  mIoU=0.0540 obj=nan shots=2080 rmse=0.609
+  g=53  mIoU=0.0541 obj=nan shots=2120 rmse=0.609
+  g=54  mIoU=0.0541 obj=nan shots=2160 rmse=0.610
+  g=55  mIoU=0.0541 obj=nan shots=2200 rmse=0.610
+  g=56  mIoU=0.0541 obj=nan shots=2240 rmse=0.610
+  g=57  mIoU=0.0540 obj=nan shots=2280 rmse=0.610
+  g=58  mIoU=0.0540 obj=nan shots=2320 rmse=0.610
+  g=59  mIoU=0.0540 obj=nan shots=2360 rmse=0.611
+  g=60  mIoU=0.0540 obj=0.02127659574468085 shots=2400 rmse=0.611
+  g=61  mIoU=0.0540 obj=nan shots=2440 rmse=0.612
+  g=62  mIoU=0.0540 obj=nan shots=2480 rmse=0.612
+  g=63  mIoU=0.0540 obj=nan shots=2520 rmse=0.612
+  g=64  mIoU=0.0541 obj=nan shots=2560 rmse=0.613
+  g=65  mIoU=0.0541 obj=nan shots=2600 rmse=0.613
+  g=66  mIoU=0.0541 obj=nan shots=2640 rmse=0.614
+  g=67  mIoU=0.0541 obj=nan shots=2680 rmse=0.614
+  g=68  mIoU=0.0541 obj=nan shots=2720 rmse=0.615
+  g=69  mIoU=0.0541 obj=nan shots=2760 rmse=0.615
+  g=70  mIoU=0.0541 obj=nan shots=2800 rmse=0.616
+  g=71  mIoU=0.0541 obj=nan shots=2840 rmse=0.616
+  g=72  mIoU=0.0541 obj=nan shots=2880 rmse=0.616
+  g=73  mIoU=0.0540 obj=nan shots=2920 rmse=0.617
+  g=74  mIoU=0.0540 obj=nan shots=2960 rmse=0.617
+  g=75  mIoU=0.0540 obj=0.02127659574468085 shots=3000 rmse=0.617
+  g=76  mIoU=0.0540 obj=nan shots=3040 rmse=0.617
+  g=77  mIoU=0.0540 obj=nan shots=3079 rmse=0.618
+  g=78  mIoU=0.0540 obj=nan shots=3115 rmse=0.618
+  g=79  mIoU=0.0540 obj=nan shots=3146 rmse=0.618
+  g=80  mIoU=0.0540 obj=nan shots=3177 rmse=0.618
+  g=81  mIoU=0.0540 obj=nan shots=3207 rmse=0.618
+  g=82  mIoU=0.0540 obj=nan shots=3235 rmse=0.618
+  g=83  mIoU=0.0540 obj=nan shots=3263 rmse=0.619
+  g=84  mIoU=0.0540 obj=nan shots=3289 rmse=0.619
+  g=85  mIoU=0.0540 obj=nan shots=3312 rmse=0.619
+  g=86  mIoU=0.0540 obj=nan shots=3333 rmse=0.619
+  g=87  mIoU=0.0540 obj=nan shots=3353 rmse=0.619
+  g=88  mIoU=0.0540 obj=nan shots=3372 rmse=0.619
+  g=89  mIoU=0.0540 obj=nan shots=3390 rmse=0.620
+  g=90  mIoU=0.0540 obj=nan shots=3406 rmse=0.620
+  g=91  mIoU=0.0539 obj=nan shots=3422 rmse=0.620
+  g=92  mIoU=0.0539 obj=nan shots=3438 rmse=0.620
+  g=93  mIoU=0.0539 obj=nan shots=3453 rmse=0.621
+  g=94  mIoU=0.0539 obj=nan shots=3466 rmse=0.621
+  g=95  mIoU=0.0539 obj=nan shots=3478 rmse=0.621
+  g=96  mIoU=0.0539 obj=nan shots=3490 rmse=0.621
+  g=97  mIoU=0.0539 obj=nan shots=3502 rmse=0.622
+  g=98  mIoU=0.0539 obj=nan shots=3512 rmse=0.622
+  g=99  mIoU=0.0539 obj=nan shots=3522 rmse=0.622
+  g=100 mIoU=0.0541 obj=0.02127659574468085 shots=3532 rmse=0.622

@@ -1,0 +1,28 @@
+/opt/anaconda3/lib/python3.12/site-packages/mmcv/cnn/bricks/transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv`` rather than ``mmcv-lite`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+2026-12-11 11:35:55,578 - builder.py[line:151] - INFO: Using Ham Decoder
+0.1
+40
+spatial True
+S 1
+D 512
+R 64
+train_steps 6
+eval_steps 7
+inv_t 100
+eta 0.9
+rand_init True
+  chunk 0: 10/139 246s
+  chunk 0: 20/139 491s
+  chunk 0: 30/139 737s
+  chunk 0: 40/139 982s
+  chunk 0: 50/139 1236s
+  chunk 0: 60/139 1488s
+  chunk 0: 70/139 1734s
+  chunk 0: 80/139 1986s
+  chunk 0: 90/139 2239s
+  chunk 0: 100/139 2597s
+  chunk 0: 110/139 3103s
+  chunk 0: 120/139 3628s
+  chunk 0: 130/139 3898s
+written /Users/baigm2/Documents/uw/ME570/project/data/results/seg_sparse/seg_chunk0of4.npz (4132s)

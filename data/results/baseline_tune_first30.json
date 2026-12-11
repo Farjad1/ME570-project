@@ -1,0 +1,6 @@
+{
+  "frames": 30,
+  "miou_10": 0.5289253956210177,
+  "object_found_labeled": 0.1276595744680851,
+  "n_objects": 47
+}

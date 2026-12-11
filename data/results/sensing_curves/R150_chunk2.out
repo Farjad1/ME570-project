@@ -1,0 +1,10 @@
+orthonormality max |V'V - I| = 5.344964471021285e-10
+  chunk 2: 20/163 98s
+  chunk 2: 40/163 183s
+  chunk 2: 60/163 280s
+  chunk 2: 80/163 372s
+  chunk 2: 100/163 456s
+  chunk 2: 120/163 538s
+  chunk 2: 140/163 622s
+  chunk 2: 160/163 706s
+written /Users/baigm2/Documents/uw/ME570/project/data/results/sensing_curves/curves_R150_chunk2of4.npz (719s)

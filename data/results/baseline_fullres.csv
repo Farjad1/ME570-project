@@ -1,0 +1,3 @@
+split,frames,pixel_miou,object_found_labeled,n_objects
+val,211,0.05797202745758796,0.0,694
+test,218,0.05955471107857533,0.0014792899408284023,676

@@ -1,0 +1,21 @@
+{
+  "random_100R_at_or_above_floor": {
+    "40": true,
+    "80": true,
+    "120": true,
+    "150": true,
+    "200": true,
+    "250": true,
+    "400": true
+  },
+  "qr_at_N_eq_R_at_or_above_floor": {
+    "40": true,
+    "80": true,
+    "120": true,
+    "150": true,
+    "200": true,
+    "250": true,
+    "400": true
+  },
+  "R120_B400_vs_R120_maxabs_N_le_120": 0.0
+}

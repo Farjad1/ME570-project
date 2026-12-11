@@ -1,0 +1,11 @@
+  val 50/211 8s
+  val 100/211 17s
+  val 150/211 25s
+  val 200/211 33s
+val: pixel mIoU 0.0580  object found+labeled 0.0000  (694 objects)
+  test 50/218 8s
+  test 100/218 17s
+  test 150/218 25s
+  test 200/218 33s
+test: pixel mIoU 0.0596  object found+labeled 0.0015  (676 objects)
+written /Users/baigm2/Documents/uw/ME570/project/data/results/baseline_fullres.csv /Users/baigm2/Documents/uw/ME570/project/data/results/thresholds.json

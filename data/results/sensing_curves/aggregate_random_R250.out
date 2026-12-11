@@ -1,0 +1,6 @@
+random R250 variant level: shots to 10% report=800 tune=1000 all=800
+    1200 px: rel 8.31% (sd 0.02)
+    4000 px: rel 7.41% (sd 0.00)
+   12000 px: rel 7.21% (sd 0.00)
+   20000 px: rel 7.18% (sd 0.00)
+   25000 px: rel 7.17% (sd 0.00)
